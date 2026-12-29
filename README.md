@@ -65,6 +65,13 @@ If you're feeling generous, an easy way to show support is by tipping me a coffe
 All coffee goes toward fueling future and current development efforts. Thanks!
 
 # Building From Source  
+
+This fork requires the .NET 10 x64 SDK and Visual Studio 2026 Build Tools with Desktop development with C++, MSVC v143 (14.44) x64/x86, C++/CLI for v143 and Windows SDK 10.0.22621.0. Install the .NET 8.0.4xx x64 SDK alongside .NET 10 for the pinned LSLib projects.
+
+The Debug build uses VS MSBuild for LSLibNative and the .NET 10 SDK for the managed projects. To run the fork, install the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/10.0).
+
+Run `git submodule update --init --recursive` and then `powershell -NoProfile -File scripts\Build-Debug.ps1` from the repository root. In VS Code, Ctrl+Shift+B runs the same Debug x64 build and F5 starts the debugger.
+
 ## External Libraries  
 * [lslib](https://github.com/Norbyte/lslib)
 

@@ -1,0 +1,17 @@
+<Project>
+    <!-- The SDK supplies these assemblies. Avoid resolving the legacy .NET Framework copies from the GAC. -->
+    <ItemGroup Condition="'$(MSBuildProjectName)' == 'LSLibNative'">
+        <Reference Remove="System;System.Data;System.Xml" />
+    </ItemGroup>
+
+    <!-- The .NET SDK cannot execute C++ tasks. Use the DLL built by VS MSBuild. -->
+    <ItemGroup Condition="'$(MSBuildProjectName)' == 'LSLib' or '$(MSBuildProjectName)' == 'DivinityModManagerCore'">
+        <ProjectReference Remove="@(ProjectReference->WithMetadataValue('Filename', 'LSLibNative'))" />
+        <Reference Include="LSLibNative">
+            <HintPath>$(SolutionDir)x64\$(Configuration)\LSLibNative.dll</HintPath>
+        </Reference>
+    </ItemGroup>
+    <ItemGroup Condition="'$(MSBuildProjectName)' == 'GUI'">
+        <None Include="$(SolutionDir)x64\$(Configuration)\Ijwhost.dll" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+</Project>
