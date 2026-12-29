@@ -1,0 +1,15 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "BG3 Mod Manager (Debug x64)",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "Build BG3 Mod Manager (Debug x64)",
+            "program": "${workspaceFolder}/bin/Debug/BG3ModManager.exe",
+            "cwd": "${workspaceFolder}/bin/Debug",
+            "console": "internalConsole",
+            "stopAtEntry": false
+        }
+    ]
+}
